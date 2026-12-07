@@ -1,0 +1,12 @@
+# Serves index.html for any path that isn't a real file — required so /admin
+# (and refreshing the browser while on /admin) works on Apache/cPanel hosting.
+# Vite's own dev server already does this automatically; this file only
+# matters once the app is built and deployed as static files.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

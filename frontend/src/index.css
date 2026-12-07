@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/*
+  Mutech Store theme.
+  cobalt-800 is sampled straight from the logo background (#1E3A8E); cobalt-300 is the
+  pale blue of the circuit traces. "ink" is the logo's black. Corners stay tight on
+  purpose: the wordmark and its bar are rectangular, so the UI is too.
+*/
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cobalt-50: #f1f4fc;
+  --color-cobalt-100: #e3e9f9;
+  --color-cobalt-200: #c6d2f3;
+  --color-cobalt-300: #a9bbf0;
+  --color-cobalt-400: #7e96e0;
+  --color-cobalt-500: #5570c8;
+  --color-cobalt-600: #3a56a8;
+  --color-cobalt-700: #2b4699;
+  --color-cobalt-800: #1e3a8e;
+  --color-cobalt-900: #172e75;
+  --color-cobalt-950: #0c1a48;
+
+  --color-ink: #05080f;
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+
+  body {
+    @apply bg-cobalt-50 text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    @apply bg-cobalt-200 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-cobalt-600 ring-offset-2 ring-offset-white rounded-sm;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+/* The one orchestrated moment: traces in the hero draw themselves in on first load. */
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trace-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes node-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.trace-node {
+  opacity: 0;
+  animation: node-in 0.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .trace-path {
+    stroke-dashoffset: 0;
+  }
+  .trace-node {
+    opacity: 1;
+  }
+}

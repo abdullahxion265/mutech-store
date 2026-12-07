@@ -1,0 +1,10 @@
+node_modules
+.env
+*.log
+
+# Uploaded photos are user content, not source — keep the folder structure
+# via .gitkeep but don't ship anyone's actual uploaded images
+uploads/devices/*
+uploads/applications/*
+!uploads/devices/.gitkeep
+!uploads/applications/.gitkeep
